@@ -391,6 +391,7 @@ namespace MyLittleUI
         {
             if (!modEnabled.Value
                 || chatItemLinksEnabled?.Value != true
+                || chatItemLinkInspectEnabled?.Value != true
                 || chatItemLinkInspectModifier == null)
             {
                 return false;

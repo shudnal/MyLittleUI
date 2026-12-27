@@ -694,7 +694,16 @@ namespace MyLittleUI
             return num;
         }
 
-        private static int ByTotalDamage(InventoryGui.RecipeDataPair a, InventoryGui.RecipeDataPair b) => b.Recipe.m_item.m_itemData.m_shared.m_damages.GetTotalDamage().CompareTo(a.Recipe.m_item.m_itemData.m_shared.m_damages.GetTotalDamage());
+        private static int ByTotalDamage(InventoryGui.RecipeDataPair a, InventoryGui.RecipeDataPair b)
+        {
+            return CombatDamage(b).CompareTo(CombatDamage(a));
+
+            static float CombatDamage(InventoryGui.RecipeDataPair pair)
+            {
+                HitData.DamageTypes damage = pair.Recipe.m_item.m_itemData.m_shared.m_damages;
+                return damage.m_damage + damage.GetTotalBlockableDamage();
+            }
+        }
 
         private static int ByName(InventoryGui.RecipeDataPair a, InventoryGui.RecipeDataPair b)
         {
