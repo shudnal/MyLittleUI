@@ -27,6 +27,13 @@ namespace MyLittleUI
         {
             statsEffect.m_mods.Clear();
             statsEffect.m_jumpStaminaUseModifier = 0f;
+            statsEffect.m_attackStaminaUseModifier = 0f;
+            statsEffect.m_blockStaminaUseModifier = 0f;
+            statsEffect.m_dodgeStaminaUseModifier = 0f;
+            statsEffect.m_swimStaminaUseModifier = 0f;
+            statsEffect.m_homeItemStaminaUseModifier = 0f;
+            statsEffect.m_sneakStaminaUseModifier = 0f;
+            statsEffect.m_runStaminaUseModifier = 0f;
             statsEffect.m_runStaminaDrainModifier = 0f;
             statsEffect.m_healthOverTime = 0f;
             statsEffect.m_staminaOverTime = 0f;
@@ -137,10 +144,13 @@ namespace MyLittleUI
             return true;
         }
 
-        static string TooltipModifierColored(string tooltip, float value, bool flat)
+        static string TooltipModifierColored(int index, float value)
         {
-            string color = value >= 0 ? "#00FF00" : "#FF0000";
-            return flat ? $"{tooltip}: <color={color}>{value}</color>\n" : $"{tooltip}: <color={color}>{value:P0}</color>\n";
+            string tooltip = Player.s_equipmentModifierTooltips[index];
+            bool staminaCost = index == 1 || (index >= 3 && index <= 9);
+            bool beneficial = staminaCost ? value < 0f : value > 0f;
+            string color = beneficial ? "#00FF00" : "#FF0000";
+            return index >= 10 ? $"{tooltip}: <color={color}>{value}</color>\n" : $"{tooltip}: <color={color}>{value:P0}</color>\n";
         }
 
         private static string TooltipEffects(Player player, TextsDialog textsDialog)
@@ -148,7 +158,7 @@ namespace MyLittleUI
             sb.Clear();
             for (int i = 0; i < System.Math.Min(player.m_equipmentModifierValues.Length, Player.s_equipmentModifierTooltips.Length); i++)
                 if (player.m_equipmentModifierValues[i] != 0f)
-                    sb.Append(TooltipModifierColored(Player.s_equipmentModifierTooltips[i], player.m_equipmentModifierValues[i], i >= 10));
+                    sb.Append(TooltipModifierColored(i, player.m_equipmentModifierValues[i]));
 
             skills.Clear();
             mods.Clear();
@@ -162,6 +172,13 @@ namespace MyLittleUI
                 if (statusEffect is SE_Stats se)
                 {
                     stats.m_jumpStaminaUseModifier += se.m_jumpStaminaUseModifier;
+                    stats.m_attackStaminaUseModifier += se.m_attackStaminaUseModifier;
+                    stats.m_blockStaminaUseModifier += se.m_blockStaminaUseModifier;
+                    stats.m_dodgeStaminaUseModifier += se.m_dodgeStaminaUseModifier;
+                    stats.m_swimStaminaUseModifier += se.m_swimStaminaUseModifier;
+                    stats.m_homeItemStaminaUseModifier += se.m_homeItemStaminaUseModifier;
+                    stats.m_sneakStaminaUseModifier += se.m_sneakStaminaUseModifier;
+                    stats.m_runStaminaUseModifier += se.m_runStaminaUseModifier;
                     stats.m_runStaminaDrainModifier += se.m_runStaminaDrainModifier;
                     stats.m_healthOverTime += se.m_healthOverTime;
                     stats.m_staminaOverTime += se.m_staminaOverTime;

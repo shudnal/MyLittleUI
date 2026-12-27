@@ -281,6 +281,7 @@ namespace MyLittleUI
 
         public static ConfigEntry<bool> chatItemLinksEnabled;
         public static ConfigEntry<KeyboardShortcut> chatItemLinkModifier;
+        public static ConfigEntry<bool> chatItemLinkInspectEnabled;
         public static ConfigEntry<KeyboardShortcut> chatItemLinkInspectModifier;
         public static ConfigEntry<Color> chatItemLinkColor;
         public static ConfigEntry<Color> chatItemLinkBracketsColor;
@@ -419,6 +420,7 @@ namespace MyLittleUI
             Game.isModded = true;
 
             harmony.PatchAll();
+            ZInput.OnInputLayoutChanged += ChestHoverText.ResetHoverCache;
         }
 
         private void OnDisable()
@@ -428,6 +430,7 @@ namespace MyLittleUI
 
         private void OnDestroy()
         {
+            ZInput.OnInputLayoutChanged -= ChestHoverText.ResetHoverCache;
             StationRepair.StopWorker();
             AmmoCountIcon.Shutdown();
             Config.Save();
@@ -863,7 +866,8 @@ namespace MyLittleUI
             
             chatItemLinksEnabled = config("Chat - Item links", "Enabled", defaultValue: true, "Enable localized item links in chat.");
             chatItemLinkModifier = config("Chat - Item links", "Link item modifier", defaultValue: new KeyboardShortcut(KeyCode.LeftAlt), "Hold this shortcut while clicking an inventory item to send it as a localized item link to Normal chat. Set it to None to disable the shortcut.");
-            chatItemLinkInspectModifier = config("Chat - Item links", "Hold to inspect chat modifier", defaultValue: new KeyboardShortcut(KeyCode.LeftAlt, KeyCode.LeftControl), "Hold this shortcut to keep chat visible, unlock the mouse cursor and block camera look so item link tooltips can be inspected. Set it to None to disable chat inspection.");
+            chatItemLinkInspectEnabled = config("Chat - Item links", "Hold to inspect chat enabled", defaultValue: false, "Enable the shortcut to show chat and unlock the mouse cursor to inspect item links.");
+            chatItemLinkInspectModifier = config("Chat - Item links", "Hold to inspect chat modifier", defaultValue: new KeyboardShortcut(KeyCode.LeftAlt, KeyCode.LeftControl), "When enabled, hold this shortcut to keep chat visible and move the cursor over item links without turning the camera. Set it to None to disable the shortcut.");
             chatItemLinkColor = config("Chat - Item links", "Link color", defaultValue: new Color(1f, 0.75f, 0f, 1f), "Color of the localized item name in chat links.");
             chatItemLinkBracketsColor = config("Chat - Item links", "Brackets color", defaultValue: new Color(1f, 0.75f, 0f, 1f), "Color of the square brackets around item links.");
             chatItemLinkStyle = config("Chat - Item links", "Text style", defaultValue: ChatItemLinkStyle.Underline, "Text style for item links. Bold, Italic and Underline can be combined.");

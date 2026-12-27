@@ -46,6 +46,12 @@ namespace MyLittleUI
             hoverTextCache.Clear();
         }
 
+        [HarmonyPatch(typeof(ZNetScene), nameof(ZNetScene.OnDestroy))]
+        private static class ZNetScene_OnDestroy_ClearHoverCache
+        {
+            private static void Postfix() => ResetHoverCache();
+        }
+
         [HarmonyPatch(typeof(Container), nameof(Container.OnContainerChanged))]
         private static class Container_OnContainerChanged_HoverCacheReset
         {
